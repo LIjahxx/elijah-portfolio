@@ -8,6 +8,7 @@ interface BuildCardProps {
   problem: string
   solution: string
   benchmark: string
+  delay?: number
 }
 
 export default function BuildCard({
@@ -18,9 +19,13 @@ export default function BuildCard({
   problem,
   solution,
   benchmark,
+  delay = 0,
 }: BuildCardProps) {
   return (
-    <article className="border border-pine/20 rounded-xl overflow-hidden bg-white hover:border-iris/50 transition-border group">
+    <article
+      className={`border border-pine/20 rounded-xl overflow-hidden bg-white hover:border-iris/50 transition-border group animate-fade-up`}
+      style={{ animationDelay: `${delay}s` }}
+    >
       <div className="relative h-64 overflow-hidden bg-pine/10">
         <img
           src={screenshot}
